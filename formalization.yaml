@@ -1,0 +1,113 @@
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Erdős 934: h_3(4) >= 71, a Lean proof via the odd graph KG(7,3)"
+  description: >-
+    A Lean 4 proof that h_3(4) >= 71, where h_t(d) is the least m such that every graph with at
+    least m edges and maximum degree at most d has two edges at distance at least t. The proof
+    verifies that the odd graph KG(7,3) has 35 vertices, 70 edges and maximum degree 4, and that
+    any two of its edges are at distance less than 3. It also proves that the set defining h_3(4)
+    is nonempty, so its infimum is a genuine lower bound.
+  authors:
+    - "Kevin Buehler (GitHub: Kbuehler17), with AI assistance"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Kevin Buehler (GitHub: Kbuehler17)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+
+sources:
+  - title: "An improved bound for the strong clique index of graphs"
+    authors:
+      - "Hari Kumar"
+      - "Bojan Mohar"
+      - "Sanjay Pragada"
+    type: "preprint"
+    id: "arXiv:2607.02698"
+    relationship: "formalizes"
+    note: >-
+      Lemma 3.1 of this paper gives KG(7,3) as a graph with 70 edges, maximum degree 4 and any two
+      edges at distance less than 3. The Lean proof checks these properties of KG(7,3) directly and
+      does not use the paper's text.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Maximising line subgraphs of diameter at most t"
+    authors:
+      - "Stijn Cambie"
+      - "Wouter Cames van Batenburg"
+      - "Rémi de Joannis de Verclos"
+      - "Ross J. Kang"
+    type: "article"
+    id: "SIAM J. Discrete Math. 36 (2022), 939-950; arXiv:2103.11898"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/934.lean"
+    relationship: "other"
+    note: >-
+      The definitions HasFarEdges and h in Challenge.lean are copied from this file (namespace
+      Erdos934), and the statement is the one stated there as erdos_934.variants.kmp_h_three_four
+      (with sorry).
+
+status:
+  scope: >-
+    Formalizes exactly 71 <= h 3 4 for the definition h t d = sInf of the set of m such that every
+    graph on Fin n with maximum degree at most d and at least m edges has two edges at distance at
+    least t. Nothing weaker is proved and no hypotheses are added. Only this lower bound is proved,
+    not the exact value of h 3 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "An AI agent run through Instinct, acting for the submitter"
+      tool_setup: >-
+        An autonomous AI coding agent with a Lean 4 / Mathlib toolchain wrote the proof and the
+        packaging. Exact model names were not recorded.
+      cost:
+        wall_time: "under one hour of agent time"
+        spend_usd: "not tracked"
+        hardware: "small cloud sandbox (2 GB RAM), API-only models"
+      prompting_notes: "The submitter asked the agent to look for a formal-conjectures problem and attempt a quantitative result; no proof text was supplied."
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was written by an AI agent. The submitter approved submitting it. The statement was
+    copied from formal-conjectures, not written by the agent. Correctness rests on the Lean kernel
+    (and the NanoDa and con-ron kernels via Comparator), not on human reading of the proof terms.
+
+fidelity:
+  divergences: >-
+    None known. The informal result is h_3(4) >= 71 [KMP26, Lemma 3.1], and the formal h uses the
+    formal-conjectures definition, which ranges over graphs on Fin n for all n with the maximum
+    degree bound stated through neighborSet cardinality and distance given by SimpleGraph.edist.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanical checks: lake build succeeds and the theorem depends only on propext,
+    Classical.choice and Quot.sound. `lake comparator` accepts Solution against Challenge under the Lean, NanoDa and con-ron kernels (run locally with scripts/verify-comparator.sh). No independent human
+    mathematical review has been performed. The statement was audited by comparison with the
+    formal-conjectures source.
+
+alignment:
+  namespace: "Erdos934"
+  statements:
+    - source: "h_3(4) >= 71 (Kumar-Mohar-Pragada 2026, Lemma 3.1; formal-conjectures Erdos934)"
+      lean: "Erdos934.kmp_h_three_four"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The Challenge statement is the same as in formal-conjectures. The proof is in Solution via
+        E934 (Erdos934.kmp_h_three_four_aux).
+
+acknowledgements: >-
+  Lean 4, Mathlib and the formal-conjectures project (Google DeepMind) for the statement.
+  Palomar for the Comparator tooling.
